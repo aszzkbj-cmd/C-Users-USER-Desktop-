@@ -1,0 +1,9 @@
+@font-face{font-family:BH;src:url(black-han-sans-korean-400-normal.woff2)}
+@font-face{font-family:BH;src:url(black-han-sans-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:NS;font-weight:400;src:url(noto-sans-kr-korean-400-normal.woff2)}
+@font-face{font-family:NS;font-weight:700;src:url(noto-sans-kr-korean-700-normal.woff2)}
+@font-face{font-family:NS;font-weight:900;src:url(noto-sans-kr-korean-900-normal.woff2)}
+@font-face{font-family:NS;font-weight:700;src:url(noto-sans-kr-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:NS;font-weight:900;src:url(noto-sans-kr-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1b2545;--cream:#fbeedd;--coral:#e8664f;--mint:#bfe3d6}
