@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""매일 뷰티 인기영상 TOP10 (국내, 4050 안티에이징·남자 그루밍)
+
+짤컷 지침의 주제 탐색 기준을 따른다:
+- 블링 '알고리즘 타는 영상'처럼 구독자 대비 조회수(아웃라이어 점수)가 높은 영상
+- 최근 영상만 (기본 30일)
+- 국내(한국어, KR)만
+
+필요: 환경변수 YOUTUBE_API_KEY (YouTube Data API v3, 무료 하루 10,000 단위)
+사용: python3 top10.py [YYYY-MM-DD]  -> out/YYYY-MM-DD.json, .html
+"""
+import datetime as dt
+import html
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+API = "https://www.googleapis.com/youtube/v3/"
+KEY = os.environ.get("YOUTUBE_API_KEY", "")
+
+# 시드 키워드 (내 장르). 검색 1회 = 100단위라 10개 이하로 유지.
+KEYWORDS = [
+    "40대 피부관리",
+    "50대 피부관리",
+    "안티에이징 화장품",
+    "주름 크림",
+    "탄력 관리",
+    "남자 스킨케어",
+    "남자 화장품 추천",
+    "올리브영 추천템",
+    "중년 피부",
+]
+DAYS = 30            # 최근 며칠 안에 올라온 영상
+MIN_VIEWS = 10_000   # 너무 작은 영상 제외
+MIN_SUBS = 100       # 구독자 비공개·0 채널 제외
+
+
+def get(path, **params):
+    params["key"] = KEY
+    url = API + path + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.load(r)
+
+
+def chunks(xs, n=50):
+    for i in range(0, len(xs), n):
+        yield xs[i:i + n]
+
+
+def collect(today):
+    after = (today - dt.timedelta(days=DAYS)).strftime("%Y-%m-%dT00:00:00Z")
+    found = {}
+    for kw in KEYWORDS:
+        res = get("search", part="snippet", q=kw, type="video", maxResults=50,
+                  order="viewCount", regionCode="KR", relevanceLanguage="ko",
+                  publishedAfter=after)
+        for it in res.get("items", []):
+            vid = it["id"]["videoId"]
+            found.setdefault(vid, set()).add(kw)
+
+    videos = []
+    for ids in chunks(list(found)):
+        for v in get("videos", part="snippet,statistics,contentDetails",
+                     id=",".join(ids)).get("items", []):
+            videos.append(v)
+
+    ch_ids = list({v["snippet"]["channelId"] for v in videos})
+    subs = {}
+    for ids in chunks(ch_ids):
+        for c in get("channels", part="statistics", id=",".join(ids)).get("items", []):
+            s = c["statistics"]
+            subs[c["id"]] = 0 if s.get("hiddenSubscriberCount") else int(s.get("subscriberCount", 0))
+
+    rows = []
+    for v in videos:
+        sn, st = v["snippet"], v["statistics"]
+        views = int(st.get("viewCount", 0))
+        sub = subs.get(sn["channelId"], 0)
+        if views < MIN_VIEWS or sub < MIN_SUBS:
+            continue
+        lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "ko")
+        if not lang.startswith("ko"):
+            continue
+        dur = v["contentDetails"]["duration"]  # ISO8601
+        rows.append({
+            "id": v["id"],
+            "title": sn["title"],
+            "channel": sn["channelTitle"],
+            "published": sn["publishedAt"][:10],
+            "views": views,
+            "likes": int(st.get("likeCount", 0)),
+            "comments": int(st.get("commentCount", 0)),
+            "subs": sub,
+            "score": round(views / sub, 1),
+            "shorts": is_short(dur),
+            "keywords": sorted(found[v["id"]]),
+            "url": f"https://www.youtube.com/watch?v={v['id']}",
+            "thumb": sn["thumbnails"].get("medium", {}).get("url", ""),
+        })
+    rows.sort(key=lambda r: r["score"], reverse=True)
+    return rows
+
+
+def is_short(iso):
+    # PT#M#S -> 60초 이하면 쇼츠로 간주
+    import re
+    m = re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso)
+    if not m:
+        return False
+    h, mi, s = (int(x or 0) for x in m.groups())
+    return h * 3600 + mi * 60 + s <= 60
+
+
+def fmt(n):
+    if n >= 10_000:
+        return f"{n/10_000:.1f}만".replace(".0만", "만")
+    return f"{n:,}"
+
+
+def render(today, rows):
+    top = rows[:10]
+    shorts = [r for r in rows if r["shorts"]][:5]
+    longs = [r for r in rows if not r["shorts"]][:5]
+
+    def card(i, r):
+        e = html.escape
+        kind = "쇼츠" if r["shorts"] else "롱폼"
+        return f"""<tr><td class=rank>{i}</td>
+<td><a href="{e(r['url'])}">{e(r['title'])}</a><div class=sub>{e(r['channel'])} · {r['published']} · {kind} · 키워드: {e(', '.join(r['keywords']))}</div></td>
+<td class=num><b>{r['score']}배</b></td><td class=num>{fmt(r['views'])}</td><td class=num>{fmt(r['subs'])}</td></tr>"""
+
+    def table(title, rs):
+        if not rs:
+            return ""
+        body = "".join(card(i + 1, r) for i, r in enumerate(rs))
+        return f"""<h2>{title}</h2><table><thead><tr><th>#</th><th>영상</th><th>구독자 대비</th><th>조회수</th><th>구독자</th></tr></thead><tbody>{body}</tbody></table>"""
+
+    return f"""<!doctype html><html lang=ko><head><meta charset=utf-8><title>뷰티 TOP10 {today}</title>
+<style>
+@font-face{{font-family:N;font-weight:400;src:url(fonts/noto-sans-kr-korean-400-normal.woff2)}}
+@font-face{{font-family:N;font-weight:400;src:url(fonts/noto-sans-kr-latin-400-normal.woff2);unicode-range:U+0000-00FF}}
+@font-face{{font-family:N;font-weight:700;src:url(fonts/noto-sans-kr-korean-700-normal.woff2)}}
+@font-face{{font-family:N;font-weight:700;src:url(fonts/noto-sans-kr-latin-700-normal.woff2);unicode-range:U+0000-00FF}}
+@font-face{{font-family:N;font-weight:900;src:url(fonts/noto-sans-kr-korean-900-normal.woff2)}}
+body{{font-family:N,sans-serif;color:#1a1a1a;margin:0;padding:28px 32px;font-size:11.5px}}
+h1{{font-weight:900;font-size:22px;margin:0 0 4px}} h2{{font-size:15px;margin:22px 0 6px;border-left:4px solid #e0245e;padding-left:8px}}
+.lead{{color:#555;margin:0 0 10px}} table{{width:100%;border-collapse:collapse}}
+th{{text-align:left;font-size:10.5px;color:#777;border-bottom:1.5px solid #222;padding:4px}}
+td{{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}} a{{color:#111;text-decoration:none;font-weight:700}}
+.sub{{color:#777;font-size:10px;margin-top:2px}} .rank{{font-weight:900;font-size:15px;color:#e0245e;width:22px}}
+.num{{text-align:right;white-space:nowrap}} .note{{margin-top:18px;color:#666;font-size:10px;line-height:1.6}}
+</style></head><body>
+<h1>오늘의 뷰티 인기영상 TOP10 · {today}</h1>
+<p class=lead>국내 · 최근 {DAYS}일 업로드 · 조회수 {fmt(MIN_VIEWS)} 이상 · <b>구독자 대비 조회수(아웃라이어)</b> 높은 순. 후보 {len(rows)}개 중 선별.</p>
+{table("전체 TOP10", top)}
+{table("쇼츠 TOP5", shorts)}
+{table("롱폼 TOP5", longs)}
+<p class=note>보는 법: "구독자 대비 5배"는 채널 구독자보다 조회수가 5배 많다는 뜻으로, 알고리즘이 밀어 준 영상(블링의 '알고리즘 타는 영상'과 같은 기준)입니다.
+주제·후킹·댓글만 참고하고 내용은 베끼지 않습니다(짤컷 지침). 검색 키워드: {html.escape(', '.join(KEYWORDS))}.</p>
+</body></html>"""
+
+
+def main():
+    if not KEY:
+        sys.exit("YOUTUBE_API_KEY가 없습니다.")
+    today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else \
+        (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
+    rows = collect(today)
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "out")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, f"{today}.json"), "w", encoding="utf-8") as f:
+        json.dump(rows[:30], f, ensure_ascii=False, indent=1)
+    page = render(today, rows).replace("url(fonts/", "url(../fonts/")
+    with open(os.path.join(out, f"{today}.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+    print(os.path.join(out, f"{today}.html"))
+
+
+if __name__ == "__main__":
+    main()
