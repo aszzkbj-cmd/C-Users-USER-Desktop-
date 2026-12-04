@@ -126,7 +126,8 @@ def extra_html(extra):
         return ""
     e = html.escape
     out = []
-    for key, head in (("trends", "구글 인기 급상승 (오늘, 뷰티·4050 관련)"),
+    for key, head in (("vling", "블링 알고리즘 타는 영상 (뷰티)"),
+                      ("trends", "구글 인기 급상승 (오늘, 뷰티·4050 관련)"),
                       ("community", "커뮤니티 인기글 (뷰티 관련)")):
         items = extra.get(key) or []
         if not items:
