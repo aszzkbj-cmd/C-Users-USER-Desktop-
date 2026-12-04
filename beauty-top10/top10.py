@@ -119,7 +119,26 @@ def fmt(n):
     return f"{n:,}"
 
 
-def render(today, rows):
+def extra_html(extra):
+    """extra.json: {"trends":[{"title","note","url"}], "community":[{"title","site","note","url"}]}
+    예약 작업이 구글 트렌드 RSS·인스티즈 등을 읽어 뷰티 관련 항목만 넣는다."""
+    if not extra:
+        return ""
+    e = html.escape
+    out = []
+    for key, head in (("trends", "구글 인기 급상승 (오늘, 뷰티·4050 관련)"),
+                      ("community", "커뮤니티 인기글 (뷰티 관련)")):
+        items = extra.get(key) or []
+        if not items:
+            continue
+        lis = "".join(
+            f"<li><a href=\"{e(i.get('url',''))}\">{e(i['title'])}</a>"
+            f"<span class=sub> {e(i.get('site',''))} {e(i.get('note',''))}</span></li>" for i in items)
+        out.append(f"<h2>{head}</h2><ol class=ex>{lis}</ol>")
+    return "".join(out)
+
+
+def render(today, rows, extra=None):
     top = rows[:10]
     shorts = [r for r in rows if r["shorts"]][:5]
     longs = [r for r in rows if not r["shorts"]][:5]
@@ -150,13 +169,14 @@ h1{{font-weight:900;font-size:22px;margin:0 0 4px}} h2{{font-size:15px;margin:22
 th{{text-align:left;font-size:10.5px;color:#777;border-bottom:1.5px solid #222;padding:4px}}
 td{{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}} a{{color:#111;text-decoration:none;font-weight:700}}
 .sub{{color:#777;font-size:10px;margin-top:2px}} .rank{{font-weight:900;font-size:15px;color:#e0245e;width:22px}}
-.num{{text-align:right;white-space:nowrap}} .note{{margin-top:18px;color:#666;font-size:10px;line-height:1.6}}
+.ex li{{margin:4px 0}} .num{{text-align:right;white-space:nowrap}} .note{{margin-top:18px;color:#666;font-size:10px;line-height:1.6}}
 </style></head><body>
 <h1>오늘의 뷰티 인기영상 TOP10 · {today}</h1>
 <p class=lead>국내 · 최근 {DAYS}일 업로드 · 조회수 {fmt(MIN_VIEWS)} 이상 · <b>구독자 대비 조회수(아웃라이어)</b> 높은 순. 후보 {len(rows)}개 중 선별.</p>
 {table("전체 TOP10", top)}
 {table("쇼츠 TOP5", shorts)}
 {table("롱폼 TOP5", longs)}
+{extra_html(extra)}
 <p class=note>보는 법: "구독자 대비 5배"는 채널 구독자보다 조회수가 5배 많다는 뜻으로, 알고리즘이 밀어 준 영상(블링의 '알고리즘 타는 영상'과 같은 기준)입니다.
 주제·후킹·댓글만 참고하고 내용은 베끼지 않습니다(짤컷 지침). 검색 키워드: {html.escape(', '.join(KEYWORDS))}.</p>
 </body></html>"""
@@ -165,15 +185,20 @@ td{{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}} a{{colo
 def main():
     if not KEY:
         sys.exit("YOUTUBE_API_KEY가 없습니다.")
-    today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else \
+    args = [a for a in sys.argv[1:] if not a.startswith("--") and not a.endswith(".json")]
+    today = dt.date.fromisoformat(args[0]) if args else \
         (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
     rows = collect(today)
+    extra = None
+    if "--extra" in sys.argv:
+        with open(sys.argv[sys.argv.index("--extra") + 1], encoding="utf-8") as f:
+            extra = json.load(f)
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, "out")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, f"{today}.json"), "w", encoding="utf-8") as f:
         json.dump(rows[:30], f, ensure_ascii=False, indent=1)
-    page = render(today, rows).replace("url(fonts/", "url(../fonts/")
+    page = render(today, rows, extra).replace("url(fonts/", "url(../fonts/")
     with open(os.path.join(out, f"{today}.html"), "w", encoding="utf-8") as f:
         f.write(page)
     print(os.path.join(out, f"{today}.html"))
