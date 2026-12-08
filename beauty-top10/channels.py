@@ -46,11 +46,16 @@ def resolve(limit):
     ids = load_ids()
     todo = [n for n in names() if n not in ids][:limit]
     for n in todo:
-        r = get("search", part="snippet", q=n, type="channel", maxResults=1, regionCode="KR")
+        try:
+            r = get("search", part="snippet", q=n, type="channel", maxResults=1, regionCode="KR")
+        except Exception as ex:  # 한도 초과·일시 오류면 찾은 데까지 저장하고 멈춤
+            print("resolve stopped:", n, ex, file=sys.stderr)
+            break
         it = r.get("items", [])
         ids[n] = it[0]["snippet"]["channelId"] if it else None
         if it:
             ids[n + "#title"] = it[0]["snippet"]["title"]
+        save_ids(ids)
     save_ids(ids)
     return ids
 
