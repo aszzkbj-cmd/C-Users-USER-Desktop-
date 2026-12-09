@@ -95,7 +95,7 @@ def collect(today, ids):
     return rows, len(chans)
 
 
-def page(today, rows, covered, analysis):
+def page(today, rows, covered, analysis, n_ex=0):
     e = html.escape
     trs = "".join(
         f"<tr><td class=rank>{i+1}</td><td><a href=\"{e(r['url'])}\">{e(r['title'])}</a>"
@@ -109,7 +109,7 @@ def page(today, rows, covered, analysis):
                    for t in a.get("topics", []))
     return f"""<div style="page-break-before:always"></div>
 <h1>뷰티 상위 101개 채널 · 이번 주 조회수 TOP10 · {today}</h1>
-<p class=lead>플레이보드 11월 뷰티 조회수 순위 101개 채널 중 {covered}개 확인 · 최근 {DAYS}일 업로드 영상 {len(rows)}개를 <b>조회수 순</b>으로.</p>
+<p class=lead>플레이보드 11월 뷰티 조회수 순위 101개 채널 중 {covered}개 확인 · 최근 {DAYS}일 업로드 영상 {len(rows)}개를 <b>조회수 순</b>으로.{f' 뷰티가 아닌 영상 {n_ex}개는 뺐습니다.' if n_ex else ''}</p>
 <table><thead><tr><th>#</th><th>영상</th><th>조회수</th><th>구독자 대비</th></tr></thead><tbody>{trs}</tbody></table>
 {f'<h2>TOP10 주제 분석</h2><p>{e(a.get("summary",""))}</p><ol class=ex>{pat}</ol>' if a else ''}
 {f'<h2>우리 채널(4050 안티에이징·남자 그루밍)에 가져올 주제</h2><ol class=ex>{tops}</ol>' if tops else ''}
@@ -122,6 +122,15 @@ def main():
     out = os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
     jp = os.path.join(out, f"{today}_ch.json")
+    if "--exclude" in sys.argv:
+        # 뷰티가 아닌 영상(식품 공구·일상 등) 빼기: --exclude id1,id2 (2026-12-09 정준님 요청)
+        d = json.load(open(jp, encoding="utf-8"))
+        ex = set(x for x in sys.argv[sys.argv.index("--exclude") + 1].split(",") if x)
+        d["excluded"] = [r for r in d["rows"] if r["id"] in ex] + d.get("excluded", [])
+        d["rows"] = [r for r in d["rows"] if r["id"] not in ex]
+        json.dump(d, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(jp, "뷰티 외", len(ex), "개 제외, 남은", len(d["rows"]))
+        return
     if "--render" in sys.argv:
         d = json.load(open(jp, encoding="utf-8"))
         an = None
@@ -129,14 +138,14 @@ def main():
             an = json.load(open(sys.argv[sys.argv.index("--analysis") + 1], encoding="utf-8"))
         hp = os.path.join(out, f"{today}.html")
         h = open(hp, encoding="utf-8").read()
-        h = h.replace("</body>", page(today, d["rows"], d["covered"], an) + "</body>")
+        h = h.replace("</body>", page(today, d["rows"], d["covered"], an, len(d.get("excluded", []))) + "</body>")
         open(hp, "w", encoding="utf-8").write(h)
         print(hp)
         return
     n = int(sys.argv[sys.argv.index("--resolve") + 1]) if "--resolve" in sys.argv else 50
     ids = resolve(n)
     rows, covered = collect(today, ids)
-    json.dump({"covered": covered, "rows": rows[:40]}, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"covered": covered, "rows": rows[:60]}, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(jp, covered, len(rows))
 
 
