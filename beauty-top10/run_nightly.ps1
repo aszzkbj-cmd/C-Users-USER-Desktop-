@@ -23,9 +23,12 @@ $pdf = Join-Path $here "out\$Date.pdf"
 if (Test-Path $pdf) { L "오늘 PDF 이미 있음 - 건너뜀"; exit 0 }
 
 Set-Location $here
-$prompt = Get-Content (Join-Path $here "nightly_prompt.md") -Raw -Encoding utf8
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false
+$OutputEncoding = [Console]::OutputEncoding
+# 한글을 파이프로 넘기면 PowerShell 5.1에서 깨지므로 영어 한 줄로 지시문 파일을 읽게 한다
+$prompt = "Read nightly_prompt.md in the current folder (UTF-8, Korean) and follow it exactly from start to finish. Today is $Date."
 $tools = "Bash,PowerShell,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Skill,mcp__claude-in-chrome__*"
-$prompt | & claude -p --allowedTools $tools 2>&1 | ForEach-Object { L "claude: $_" }
+& claude -p $prompt --allowedTools $tools 2>&1 | ForEach-Object { L "claude: $_" }
 
 if (-not (Test-Path $pdf)) { L "PDF 못 만듦"; exit 2 }
 Copy-Item $pdf (Join-Path $desk "${Date}_뷰티TOP10.pdf") -Force
