@@ -12,7 +12,7 @@ if (-not $env:YOUTUBE_API_KEY) { $env:YOUTUBE_API_KEY = [Environment]::GetEnviro
 $desk = Join-Path ([Environment]::GetFolderPath("Desktop")) "뷰티TOP10"
 New-Item -ItemType Directory -Force $env:BT_SHARED, $desk, (Join-Path $here "logs") | Out-Null
 $log = Join-Path $here "logs\$Date.log"
-function L($m) { "$(Get-Date -Format 'HH:mm:ss') $m" | Tee-Object -FilePath $log -Append }
+function L($m) { $s = "$(Get-Date -Format 'HH:mm:ss') $m"; Add-Content -Path $log -Value $s -Encoding utf8; Write-Output $s }
 
 L "start $Date"
 if (-not $env:YOUTUBE_API_KEY) { L "YOUTUBE_API_KEY 없음 - 중단"; exit 1 }
