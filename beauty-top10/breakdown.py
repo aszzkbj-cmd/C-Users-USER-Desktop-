@@ -16,7 +16,8 @@ from top10 import get, fmt, is_short
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-DONE = "/mnt/project-files/beauty-top10/breakdown_done.json"
+SHARED_DIR = os.environ.get("BT_SHARED", "/mnt/project-files/beauty-top10")  # 윈도우 실행 땐 run_nightly.ps1이 지정
+DONE = os.path.join(SHARED_DIR, "breakdown_done.json")
 
 
 def load(p, default):

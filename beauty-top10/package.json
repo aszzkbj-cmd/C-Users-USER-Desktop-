@@ -1,0 +1,16 @@
+{
+  "name": "beauty-top10",
+  "version": "1.0.0",
+  "description": "짤컷 강의의 '블링 알고리즘 스코어' 기준(구독자 대비 조회수가 높은 최근 영상)을 YouTube Data API로 똑같이 계산해 매일 TOP10을 뽑는다.\r 블링 사이트는 로그인·화면 렌더링 방식이라 클라우드 예약 작업에서 읽을 수 없어 이 방식을 쓴다.",
+  "main": "topdf.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

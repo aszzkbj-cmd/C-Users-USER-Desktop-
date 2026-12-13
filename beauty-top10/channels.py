@@ -22,7 +22,7 @@ def names():
         return [l.strip() for l in f if l.strip() and not l.startswith("#")]
 
 
-SHARED = "/mnt/project-files/beauty-top10/channel_ids.json"  # 실행마다 브랜치가 달라도 유지되게
+SHARED = os.path.join(os.environ.get("BT_SHARED", "/mnt/project-files/beauty-top10"), "channel_ids.json")  # 실행마다 브랜치가 달라도 유지되게
 
 
 def load_ids():
