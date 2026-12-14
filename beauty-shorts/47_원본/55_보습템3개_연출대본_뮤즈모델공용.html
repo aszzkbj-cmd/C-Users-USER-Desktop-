@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>보습템 3개 연출 대본 (뮤즈·모델 공용)</title>
+<style>
+@font-face{font-family:N;src:url(noto-sans-kr-korean-400-normal.woff2);font-weight:400}
+@font-face{font-family:N;src:url(noto-sans-kr-korean-700-normal.woff2);font-weight:700}
+@font-face{font-family:N;src:url(noto-sans-kr-korean-900-normal.woff2);font-weight:900}
+@page{size:A4 landscape;margin:10mm 10mm}
+body{font-family:N,sans-serif;font-size:9.4pt;line-height:1.5;color:#1a1a1a;margin:0}
+h1{font-size:17pt;font-weight:900;margin:0 0 2px}
+h2{font-size:12.5pt;font-weight:900;margin:12px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}
+h3{font-size:10.5pt;margin:10px 0 4px}
+.sub{color:#555;font-size:8.8pt;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:4px 0 6px;font-size:8.6pt}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #bbb;padding:4px 5px;vertical-align:top;text-align:left}
+th{background:#f1f1f1;font-weight:700}
+td.t{white-space:nowrap;font-weight:700}
+td.c{white-space:nowrap;font-weight:900;text-align:center}
+tr.sec td{background:#222;color:#fff;font-weight:900}
+tr.lf td{background:#f3f3f3}
+.y{background:#fff3a0;padding:0 2px}
+.box{background:#fff8d6;border-left:4px solid #e0b400;padding:7px 10px;margin:8px 0}
+.gbox{background:#eef5ff;border-left:4px solid #1f5fbf;padding:7px 10px;margin:8px 0}
+.L{display:inline-block;min-width:30px;text-align:center;color:#fff;font-weight:900;font-size:8pt;padding:1px 4px;border-radius:3px}
+.P{background:#c0262d}.E{background:#d9822b}.S{background:#1f5fbf}.B{background:#2e8b57}.V{background:#7a4fbf}.A{background:#333}.X{background:#999}
+.bad{color:#c0262d;font-weight:700}.ok{color:#2e8b57;font-weight:700}
+ul{margin:4px 0 6px;padding-left:18px} li{margin:2px 0}
+.ref{color:#1f5fbf;font-weight:700;font-size:7.8pt;white-space:nowrap}
+a{color:#1f5fbf}
+.small{font-size:8.2pt;color:#555}
+.pb{page-break-before:always}
+/* 말투 표기 */
+.k{color:#c0262d;font-weight:900;font-size:1.08em}
+.u{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.p1,.p2{color:#888;font-weight:700}
+.up{color:#1f5fbf;font-weight:900}
+.tone{display:inline-block;font-size:7.6pt;font-weight:700;border-radius:3px;padding:0 4px;margin:1px 2px 1px 0;color:#fff}
+.tS{background:#c0262d}.tN{background:#777}.tSl{background:#5b7fb5}.tF{background:#2e8b57}
+.line{font-size:9.6pt;line-height:1.65}
+.tr{font-size:8.1pt;color:#333}
+code,.pr{font-family:N,monospace;font-size:8pt;background:#f6f6f6;border:1px solid #ddd;padding:5px 7px;display:block;white-space:pre-wrap;line-height:1.45}
+</style></head><body>
+
+<h1>보습템 3개 연출 대본 · 뮤즈 시안·모델 촬영 공용</h1>
+<div class="sub">작성 2026-12-14 · 54번(링크 포함판)을 바탕으로, 뮤즈 시안에서 나온 문제(컷이 안 이어짐, 말에 강약 없음, 첫 장면이 대본과 다름, 얼굴이 컷마다 바뀜, 없는 제품 등장)를 고친 판 · 약 2분 26초 · PESBEA 라벨·공감 문장·제품/증거 링크는 54번 그대로</div>
+
+<h2>0. 뮤즈 시안 문제 → 이번 판에서 고친 것</h2>
+<table>
+<tr><th style="width:22%">시안에서 본 문제</th><th style="width:30%">왜 생겼나</th><th>이번 판에서 고친 것</th></tr>
+<tr><td>첫 장면이 젤이 늘어나는 손 (문제 부위가 아님)</td><td>54번 오프닝 0초 지시가 "팩 진액이 늘어나는 장면"이었어요. 짤룩식 "문제 부위 극접사"가 아니었던 건 대본 쪽 실수예요.</td><td>0초 = <b>볼 위에서 바싹 말라 들뜬 시트 모서리 극접사</b> + 첫 마디 "<span class="k">섞지 마세요.</span>" (고정관념 뒤집기). 3번 표에 0.1초 단위로 적었어요.</td></tr>
+<tr><td>딕션이 밋밋, 강조가 없음</td><td>대본에 어디를 세게, 어디서 쉬는지 표시가 없어서 AI가 모든 말을 같은 세기로 읽었어요.</td><td>대사마다 <span class="k">세게</span>·<span class="u">또박또박</span>·쉼(<span class="p1">/</span> <span class="p2">//</span>)·끝 올림(<span class="up">↗</span>) 표시 + 말투 칸. 한 문장에 세게는 1~2개만.</td></tr>
+<tr><td>컷이 자연스럽게 안 이어짐</td><td>2분을 한 번에 만들거나 컷마다 따로 만들면서, 앞 컷의 끝과 다음 컷의 시작이 맞지 않았어요.</td><td>컷마다 <b>"이어지는 법"</b> 칸: 앞 컷 끝 동작 → 이 컷 첫 동작(동작 이음), 같은 자리·같은 옷·같은 조명. 뮤즈는 앞 컷 마지막 프레임을 다음 컷 첫 프레임으로.</td></tr>
+<tr><td>컷마다 얼굴이 다른 사람</td><td>인물 기준 이미지 없이 글로만 생성</td><td>인물 기준 이미지 1장을 모든 컷에 붙이고, 고정 설정(1번 표)을 모든 프롬프트 맨 앞에 그대로 복사.</td></tr>
+<tr><td>"바세린 알로에젤" 같은 없는 제품</td><td>AI가 제품 이름·라벨을 지어냄</td><td>제품 4개 이름·모양 고정 + "제품을 새로 만들거나 합치지 말 것, 라벨 글자 쓰지 말 것" 지시. 제품만 나오는 컷은 <b>실물을 폰으로 찍어 넣기</b>(뮤즈로 안 만듦).</td></tr>
+</table>
+
+<h2>1. 고정 설정 (모든 컷 똑같이)</h2>
+<table>
+<tr><th style="width:14%">항목</th><th style="width:43%">모델 촬영</th><th>뮤즈 시안</th></tr>
+<tr><td>사람</td><td>모델 1명, 처음부터 끝까지 같은 사람</td><td>인물 기준 이미지 1장(정면, 어깨 위)을 먼저 만들어 모든 컷에 첨부. 컷마다 새 얼굴 생성 금지</td></tr>
+<tr><td>옷·머리</td><td>흰 반팔 티 + 흰 헤어밴드, 머리 뒤로 묶기, 액세서리 없음. 촬영 내내 안 바꿈(다음 날 아침 증거 컷도 같은 옷)</td><td>"plain white T-shirt, white headband, hair tied back, no accessories"</td></tr>
+<tr><td>장소</td><td>세면대·화장대 한 곳. 뒤에 거울, 흰 벽</td><td>"same small bright bathroom vanity, white tiles, round mirror behind"</td></tr>
+<tr><td>조명</td><td>왼쪽 창문빛 + 스탠드 1개, 위치 표시해 두고 안 옮김</td><td>"soft daylight from the left, one warm lamp"</td></tr>
+<tr><td>앵글 3개만</td><td>ⓐ 정면(가슴 위) ⓑ 손·얼굴 극접사 ⓒ 탑뷰(위에서 제품). 앵글을 바꿀 때만 컷을 나눔. 같은 앵글끼리 툭 끊는 점프컷 금지</td><td>프롬프트에 앵글을 ⓐⓑⓒ 중 하나로만 지정</td></tr>
+<tr><td>화면 비율</td><td>세로 9:16 + 가로 16:9 둘 다 (삼각대 2대 또는 세로로 찍고 가로 여백 처리)</td><td>세로 9:16으로 시안</td></tr>
+<tr><td>글자</td><td>자막·상단 박스는 편집에서</td><td>"no text, no subtitles, no labels" (한글은 편집에서 합성)</td></tr>
+</table>
+
+<h3>제품 4개 고정 (이 4개 말고는 화면·대사에 나오면 안 됨)</h3>
+<table>
+<tr><th style="width:5%">번호</th><th style="width:28%">정확한 제품명 (대사·자막 그대로)</th><th style="width:22%">대사에서 부르는 말</th><th>뮤즈 지시</th></tr>
+<tr><td class="c">①</td><td>VT PDRN 톤온 젤리 스킨팩 60매입 (다이소)</td><td>다이소 팩 · 팩</td><td>통에 든 시트팩. 실물 사진을 기준 이미지로 첨부</td></tr>
+<tr><td class="c">②</td><td>VT PDRN 톤온 캡슐 젤 크림 50ml (다이소)</td><td>젤크림</td><td>실물 사진 첨부. ①과 같은 통으로 합치지 말 것</td></tr>
+<tr><td class="c">③</td><td>과일나라 알로에베라 모이스처 아쿠아 수딩 젤 300ml (다이소)</td><td>알로에젤</td><td>둥근 통 젤. 실물 사진 첨부</td></tr>
+<tr><td class="c">④</td><td>바세린 퓨어 스킨 젤리 오리지널 100ml</td><td>바세린</td><td>실물 사진 첨부. <b class="bad">"바세린 알로에젤" 같은 합친 제품 금지</b></td></tr>
+<tr><td class="c">+</td><td>평소 쓰는 크림 (브랜드 안 보이게)</td><td>쓰던 크림</td><td>무지 크림 통으로, 라벨 없이</td></tr>
+</table>
+<p class="small">라벨 정면이 크게 나오는 컷(전성분 접사, 숫자 1·2·3 탑뷰, 뚜껑 그림)은 뮤즈가 글자를 지어내므로, 정준님이 실물을 폰으로 3~4초씩 찍어서 넣어 주세요. 뮤즈는 <b>사람이 움직이는 컷만</b> 만들면 크레딧도 줄어요(크레딧 원칙 3).</p>
+
+<h2>2. 말투 표기법 (모델·뮤즈 공통)</h2>
+<table>
+<tr><th style="width:24%">표시</th><th>읽는 법</th></tr>
+<tr><td><span class="k">빨간 굵은 글씨</span></td><td><b>세게</b>: 한 톤 높이고 크게. 그 단어 바로 앞에서 반 박자 멈췄다가 친다. 한 문장에 1~2개만, 나머지는 힘 빼고 친구한테 말하듯 평소대로.</td></tr>
+<tr><td><span class="u">밑줄</span></td><td><b>또박또박 느리게</b>: 숫자·제품명·성분명. 한 글자씩 들리게.</td></tr>
+<tr><td><span class="p1">/</span> · <span class="p2">//</span></td><td>짧은 쉼 0.3초 · 긴 쉼 0.7초 (화면이 대신 말하는 자리. 편집에서 자르지 않음)</td></tr>
+<tr><td><span class="up">↗</span></td><td>끝을 올려 묻듯이 (공감 질문: "~죠↗")</td></tr>
+<tr><td>말투 칸 <span class="tone tS">세게</span><span class="tone tN">평소</span><span class="tone tSl">느리게</span><span class="tone tF">빠르게</span></td><td>문제(P)·공감(E)은 0.9배 느리게, 해결(S)은 1.2배 빠르게 리듬 타며, 숫자는 느리게. 말투 칸의 감정 단어(단호·머쓱·한숨·다정)를 얼굴에도.</td></tr>
+</table>
+<div class="box"><b>강약 연습 예:</b> "팩, 머리 말리다 보면 <span class="p2">//</span> <span class="k">벌써 바싹</span> 마르죠<span class="up">↗</span>" → "팩, 머리 말리다 보면"은 평소 목소리로 흘리듯, 0.7초 쉬고, "벌써 바싹"만 크게 치고, "마르죠"는 다시 힘 빼고 끝을 올림. <b>세게 아닌 부분까지 힘주면 다 같이 밋밋해져요.</b></div>
+
+<h2>3. 첫 3초 (짤룩식: 고정관념 뒤집기 + 문제 부위 극접사)</h2>
+<table>
+<tr><th style="width:9%">초</th><th style="width:33%">화면</th><th style="width:32%">소리</th><th>왜</th></tr>
+<tr><td class="t">0.0~0.3</td><td>ⓑ 극접사: 볼 위 시트팩 모서리가 바싹 말라 하얗게 들떠 말려 올라가 있음. 화면 시작부터 움직임(손끝이 들뜬 모서리를 톡 건드림)</td><td>무음 0.2초 후 바로 첫 마디</td><td>짤룩 상위 영상은 전부 0초에 <b>문제 부위</b>가 나와요. 젤 늘어나는 장면은 "뭐지?"는 되지만 내 문제로 안 느껴져요.</td></tr>
+<tr><td class="t">0.3~1.2</td><td>같은 극접사 유지. 상단 흰 박스 "섞지 마세요! 보습템 3개, <span class="bad">순서랑 양</span>만 바꿔 드리겠습니다" 등장</td><td>"<span class="k">섞지 마세요.</span>" <span class="tone tS">세게·단호</span> 첫 음절부터 크게</td><td>고정관념 뒤집기를 제일 먼저. 다들 "섞으면 좋다"고 알고 있어서 바로 반대 말을 듣고 멈춰요.</td></tr>
+<tr><td class="t">1.2~3.0</td><td>ⓑ 손 클로즈업: 스패출러로 젤크림을 팩 통에 넣으려다 <b>멈춤</b> → 빨간 X</td><td>"다이소 팩, 알로에젤, 바세린<span class="up">↗</span> <span class="p1">/</span> 섞어 쓰면 더 촉촉한 줄 알았죠<span class="up">↗</span>" <span class="tone tN">평소</span></td><td>제품 3개 이름 = 검색어. 공감 질문으로 "나 얘기네"</td></tr>
+</table>
+<p class="small">숏폼 3개도 같은 공식이에요: 파트마다 첫 컷이 문제 부위 극접사(마른 시트·땡기는 볼·입술 각질) + 첫 문장에 세게 한 단어.</p>
+
+<h2 class="pb">4. 연출 대본</h2>
+<p class="small">"이어지는 법" = 앞 컷이 끝나는 동작과 이 컷이 시작하는 동작. 모델은 컷 앞뒤로 1초씩 더 찍어 주세요(편집에서 이을 여유). 회색 줄은 롱폼만, 숏폼에선 빼요. 노란 칸은 실제 결과로 채워 읽기(안 보이면 "차이 없었다"). 뮤즈 열의 "실물"은 폰으로 직접 찍는 컷이에요.</p>
+<table>
+<tr><th style="width:4%">컷</th><th style="width:5%">시간</th><th style="width:5%">단계</th><th style="width:19%">화면 (앵글·동작)</th><th style="width:15%">이어지는 법</th><th style="width:28%">대사 (강조 표시)</th><th style="width:9%">말투</th><th style="width:11%">자막·근거</th><th style="width:4%">뮤즈</th></tr>
+
+<tr class="sec"><td colspan="9">오프닝 (롱폼만)</td></tr>
+<tr class="lf"><td class="c">1</td><td class="t">0:00<br>1.2초</td><td><span class="L X">훅</span></td><td>ⓑ 볼 위 시트 모서리 바싹 말라 들뜬 극접사, 손끝이 톡 건드림</td><td>첫 컷. 0초부터 움직임</td><td class="line"><span class="k">섞지 마세요.</span></td><td><span class="tone tS">세게</span> 단호</td><td>상단 고정 박스: 섞지 마세요! 보습템 3개, <span class="bad">순서랑 양</span>만 바꿔 드리겠습니다</td><td>뮤즈</td></tr>
+<tr class="lf"><td class="c">2</td><td class="t">0:01<br>3초</td><td><span class="L X">훅</span></td><td>ⓑ 손: 스패출러로 젤크림을 팩 통에 넣으려다 멈춤 → 빨간 X</td><td>1의 손끝이 그대로 아래로 내려와 스패출러를 쥠 (같은 손)</td><td class="line">다이소 팩, 알로에젤, 바세린<span class="up">↗</span> <span class="p1">/</span> 섞어 쓰면 더 촉촉한 줄 알았죠<span class="up">↗</span></td><td><span class="tone tN">평소</span> 끝 올림</td><td>섞으면 더 촉촉?</td><td>뮤즈</td></tr>
+<tr class="lf"><td class="c">3</td><td class="t">0:04<br>4초</td><td><span class="L X">훅</span></td><td>ⓐ 정면: 고개 저으며 팩·알로에젤·바세린을 탁·탁·탁 내려놓기</td><td>2에서 멈춘 손이 팩 통을 들어 테이블에 내려놓는 동작으로 이어짐</td><td class="line">저도요. <span class="p1">/</span> 근데 뒷면이랑 소비자원 조사까지 찾아보니까 <span class="p2">//</span> 문제는 섞는 게 아니라, <span class="k">순서</span>랑 <span class="p1">/</span> <span class="k">양</span>이었어요.</td><td>"저도요" 웃으며 작게 → <span class="tone tN">평소</span> → <span class="tone tS">세게</span> 한 박자씩</td><td>문제는 <span class="bad">순서</span>랑 <span class="bad">양</span></td><td>뮤즈</td></tr>
+<tr class="lf"><td class="c">4</td><td class="t">0:08<br>4초</td><td><span class="L X">예고</span></td><td>ⓒ 탑뷰: 3에서 놓은 세 제품 위 숫자 1·2·3 → ③ 바세린 빨간 동그라미 → 손이 팩을 집음</td><td>3에서 놓은 배치 그대로 위에서</td><td class="line">하나씩 바로 갈게요. <span class="p1">/</span> 세 번째 <span class="k">바세린 양</span>은 꼭 끝까지 보세요. <span class="p2">//</span> 첫 번째, <span class="u">다이소 팩</span>.</td><td><span class="tone tF">빠르게</span> → 세게 → 또렷이</td><td>1·2·3 · ③은 끝까지</td><td>실물</td></tr>
+
+<tr class="sec"><td colspan="9">파트 1 · 다이소 팩 (→ 숏폼1, 회색 줄 빼면 약 29초)</td></tr>
+<tr><td class="c">5</td><td class="t">0:12<br>2초</td><td><span class="L P">P 훅</span></td><td>ⓑ 볼 위 시트 모서리 말라 들뜸 극접사 (컷1과 같은 소스 써도 됨), 드라이기 소리</td><td>4에서 팩 집은 손 → 얼굴 (숏폼에선 첫 컷)</td><td class="line">팩, 머리 말리다 보면 <span class="p2">//</span> <span class="k">벌써 바싹</span> 마르죠<span class="up">↗</span></td><td><span class="tone tN">평소</span> → <span class="tone tS">세게</span> 끝 올림</td><td>상단 박스: 머리 말리다 바싹 마르는 팩! <span class="bad">순서 하나</span>만 바꿔 드리겠습니다 <span class="ref">공감 ⓐ</span></td><td>뮤즈</td></tr>
+<tr><td class="c">6</td><td class="t">0:14<br>2초</td><td><span class="L P">P</span></td><td>ⓐ 정면: 드라이기 끄고 볼의 시트를 만지며 카메라 봄</td><td>극접사에서 같은 볼이 보이는 정면으로 (같은 손이 시트에 닿아 있음)</td><td class="line">젤크림 섞으셨다면, <span class="p1">/</span> 이거 <span class="k">하나만</span> 바꾸세요.</td><td><span class="tone tN">평소</span> 하나만 세게</td><td></td><td>뮤즈</td></tr>
+<tr><td class="c">7</td><td class="t">0:16<br>5초</td><td><span class="L P">P</span></td><td>ⓑ 손: 팩 통에 손가락 넣어 휘젓기 → 빨간 X → 숫자 그래픽</td><td>6에서 시트 만지던 손이 내려와 팩 통으로 들어감</td><td class="line">통에 손가락 넣어 섞는 거요. <span class="p1">/</span> 손 많이 탄 테스터 화장품, <span class="p2">//</span> <span class="k u">3개 중 1개</span>가 세균 기준 초과였대요.</td><td><span class="tone tN">평소</span> → 숫자 <span class="tone tSl">느리게</span><span class="tone tS">세게</span></td><td>테스터 42개 중 14개 위생 불량 (한국소비자원, 2018) <span class="ref">근거 ①</span></td><td>뮤즈</td></tr>
+<tr><td class="c">8</td><td class="t">0:21<br>2초</td><td><span class="L E">E</span></td><td>ⓐ 정면: 끈적한 손가락을 들어 보며 머쓱한 웃음</td><td>7에서 손가락을 통에서 빼 얼굴 앞으로 드는 동작</td><td class="line">저도… <span class="p1">/</span> 그렇게 퍼 썼어요.</td><td><span class="tone tSl">느리게</span> 작게, 머쓱 (세게 없음)</td><td>나만 그래?</td><td>뮤즈</td></tr>
+<tr><td class="c">9</td><td class="t">0:23<br>9초</td><td><span class="L S">S</span></td><td>ⓑ ① 젤크림 얼굴에 얇게 ② 집게로 시트 꺼내기 ③ 시트 붙이기 ④ 손바닥 꾹꾹 ⑤ 뒷면 사용법 접사(실물) ⑥ 타이머 (각 1~1.5초)</td><td>8에서 손가락 닦고 젤크림 통을 집으며 시작. 동작 하나 = 구절 하나</td><td class="line"><span class="k">섞지 말고, 겹치세요.</span> <span class="p1">/</span> 젤크림 <span class="u">콩알 두 개</span>만큼 얇게 펴고, <span class="p1">/</span> 그 위에 시트. <span class="p1">/</span> 손바닥으로 꾹꾹. <span class="p1">/</span> 시간은 뒷면대로, 제 팩은 <span class="y">[○분]</span>.</td><td>첫 문장 <span class="tone tS">세게</span> → <span class="tone tF">빠르게</span> 리듬</td><td>① 젤크림 먼저 ② 시트는 위 ③ 뒷면 시간 <span class="ref">근거 ②</span></td><td>뮤즈 +⑤실물</td></tr>
+<tr class="lf"><td class="c">10</td><td class="t">0:32<br>11초</td><td><span class="L S">S+</span></td><td>ⓒ 탑뷰: 스패출러로 2~3회 양만 작은 통에 덜기 → 뚜껑 그림(개봉 후 사용기한) 접사</td><td>9의 타이머를 내려놓은 손이 스패출러를 집음</td><td class="line">꼭 섞고 싶다면, <span class="p1">/</span> 깨끗한 스패출러로 <span class="k u">2~3일</span> 쓸 양만 덜어서 섞으세요. <span class="p2">//</span> 통에 있는 뚜껑 그림 숫자가, 뜯고 나서 쓸 수 있는 <span class="u">개월 수</span>예요.</td><td><span class="tone tN">평소</span> 숫자 또박또박</td><td>섞을 땐 2~3일 양 · 뚜껑 그림 = 개월</td><td>실물</td></tr>
+<tr><td class="c">11</td><td class="t">0:43<br>3초</td><td><span class="L B">B</span></td><td>ⓑ 깨끗한 통 뚜껑 딸깍 닫기 (딸깍 소리 살리기)</td><td>10(숏폼에선 9)에서 같은 손이 바로 뚜껑으로</td><td class="line">통에 손이 안 들어가니까, <span class="p1">/</span> <span class="k">마지막 장까지</span> 깨끗해요.</td><td><span class="tone tN">평소</span> 다정</td><td>마지막 장까지 깨끗하게</td><td>뮤즈</td></tr>
+<tr><td class="c">12</td><td class="t">0:46<br>2초</td><td><span class="L V">증거</span></td><td>ⓑ 다음 날 아침 볼 접사, 같은 옷·조명·거리, 시계 보이게</td><td>뚜껑 닫힘 소리 → 시계 0.5초 → 아침 볼 (시간 경과)</td><td class="line"><span class="y">[직접 해 보니 한 줄. 예: 직접 해 보니 다음 날 화장이 <span class="k">덜 들떴어요</span>.]</span></td><td><span class="tone tN">평소</span> 결과 단어만 세게</td><td>직접 해 본 결과</td><td>실촬영만</td></tr>
+<tr><td class="c">13</td><td class="t">0:48<br>4초</td><td><span class="L A">A</span></td><td>ⓐ 정면 → 손이 팩 통에서 알로에젤로 넘어감</td><td>끝 동작 = 알로에젤을 쥠 → 파트 2 첫 컷이 이 손에서 시작</td><td class="line">오늘 밤엔 <span class="k">겹쳐</span> 붙여 보세요. <span class="p1">/</span> 근데 팩은 매일 못 하잖아요. <span class="p2">//</span> 팩 없는 날엔, <span class="k">알로에젤</span>.<br><span class="small">(숏폼용 끝: 오늘 밤엔 <b>겹쳐</b> 붙여 보세요. 구독하면 다이소템 뒷면까지 읽어 드려요.)</span></td><td><span class="tone tN">평소</span> 다정 → 마지막 단어 세게</td><td>오늘 밤 겹쳐 붙이기</td><td>뮤즈</td></tr>
+
+<tr class="sec"><td colspan="9">파트 2 · 알로에젤 (→ 숏폼2, 회색 줄 빼면 약 29초)</td></tr>
+<tr><td class="c">14</td><td class="t">0:52<br>3초</td><td><span class="L P">P 훅</span></td><td>ⓑ 알로에젤 바른 볼이 당겨 잔줄 지는 극접사 → ⓐ 볼 만지며 찡그림</td><td>13에서 쥔 알로에젤을 바른 직후의 같은 볼</td><td class="line">알로에젤, 마르면 <span class="k">막 씌운 것처럼</span> 땡기죠<span class="up">↗</span> <span class="p2">//</span> 같이 바를 건, <span class="k">이미 집에</span> 있어요.</td><td><span class="tone tSl">느리게</span> 찡그리며 → 세게</td><td>상단 박스: 바르고 땡기는 알로에젤! <span class="bad">집에 있는 걸로</span> 바꿔 드리겠습니다 <span class="ref">공감 ⓑ</span></td><td>뮤즈</td></tr>
+<tr><td class="c">15</td><td class="t">0:55<br>4초</td><td><span class="L P">P</span></td><td>ⓑ 알로에젤 통 뒤집어 전성분 접사, 앞부분 노란 형광펜</td><td>14에서 찡그린 채 통을 뒤집는 손</td><td class="line">뒷면 성분은 많이 든 순서로 적는데, <span class="p2">//</span> 앞쪽에 <span class="k">오일이 없어요</span>.</td><td><span class="tone tSl">느리게</span> → 세게</td><td>전성분 = 많이 든 순서 · 앞쪽에 오일 없음 <span class="ref">근거 ③④</span></td><td>실물</td></tr>
+<tr><td class="c">16</td><td class="t">0:59<br>4초</td><td><span class="L E">E</span></td><td>ⓑ 한 번 더 덧바르고 문지르자 하얗게 밀리는 볼 → ⓐ 한숨</td><td>15에서 통을 내려놓고 그 손으로 덧바름</td><td class="line">그래서 덧바르면 <span class="p1">/</span> 때처럼 밀리고. <span class="p2">//</span> 저도 <span class="k">딱</span> 그랬어요.</td><td><span class="tone tSl">느리게</span> 한숨 섞어</td><td>땡기고… 밀리고…</td><td>뮤즈</td></tr>
+<tr><td class="c">17</td><td class="t">1:03<br>9초</td><td><span class="L S">S</span></td><td>ⓑ ① 손바닥에 알로에젤 콩알 ② 쓰던 크림 콩알 ③ 손바닥 비비기 ④ 물기 있는 얼굴 ⑤ 볼 꾹꾹 ⑥ 이마·턱 꾹꾹</td><td>16에서 밀린 볼을 닦은 손을 그대로 펴서 손바닥 보여 주기</td><td class="line">섞을 건 <span class="p1">/</span> <span class="k">쓰던 크림</span>이면 돼요. <span class="p1">/</span> 손바닥에 알로에젤 콩알 하나, 크림 콩알 하나, <span class="k u">1대1</span>. <span class="p1">/</span> 세수하고 바로, <span class="k">물기 있을 때</span> 꾹꾹.</td><td><span class="tone tF">빠르게</span> 리듬, 강조 3개는 한 박자씩</td><td>알로에젤 1 + 크림 1 · 물기 있을 때</td><td>뮤즈</td></tr>
+<tr class="lf"><td class="c">18</td><td class="t">1:12<br>12초</td><td><span class="L S">S+</span></td><td>ⓑ 전성분 앞 4개 손가락으로 짚기 → ⓒ 통에 미리 섞은 것 vs 손바닥 바로 섞기 → ⓑ 내 크림 뒷면 오일 성분 짚기</td><td>17에서 꾹꾹 누르던 손이 알로에젤 통을 다시 집음</td><td class="line">제 알로에젤은 <span class="y">[앞 4개 읽기. 예: <span class="u">알로에잎즙, 정제수, 에탄올, 카보머</span>]</span>, <span class="p1">/</span> 카보머는 젤로 굳히는 성분이에요. <span class="p2">//</span> 통에 미리 섞지 말고, <span class="k">바를 때마다 손에서</span> 섞으세요. 아까 팩이랑 같은 이유예요. <span class="p1">/</span> 크림 뒷면엔 오일, 버터, 스쿠알란 같은 이름이 앞쪽에 있어요.</td><td><span class="tone tN">평소</span> 성분명 또박또박</td><td>카보머 = 젤로 굳히는 성분 · 크림 뒷면: 오일·버터·스쿠알란</td><td>실물</td></tr>
+<tr><td class="c">19</td><td class="t">1:24<br>3초</td><td><span class="L B">B</span></td><td>ⓒ 알로에젤·크림 나란히, "0원" 손글씨</td><td>17(18)에서 쓴 두 통을 손이 나란히 내려놓음</td><td class="line">새로 살 것 없이, <span class="p1">/</span> 집에 있는 <span class="k">두 개</span>로 돼요.</td><td><span class="tone tN">평소</span> 가볍게</td><td>추가 비용 0원</td><td>실물</td></tr>
+<tr><td class="c">20</td><td class="t">1:27<br>3초</td><td><span class="L V">증거</span></td><td>ⓑ 손등 반반(왼쪽 알로에젤만 / 오른쪽 섞은 것) 2시간 뒤 같은 조명 접사, 시계 보이게</td><td>시계 0.5초로 시간 경과</td><td class="line"><span class="y">[직접 해 보니 한 줄. 예: 직접 해 보니 2시간 뒤 섞은 쪽 손등이 <span class="k">덜 일어났어요</span>.]</span></td><td><span class="tone tN">평소</span> 결과만 세게</td><td>2시간 뒤 · 직접 해 본 결과</td><td>실촬영만</td></tr>
+<tr><td class="c">21</td><td class="t">1:30<br>4초</td><td><span class="L A">A</span></td><td>ⓐ 정면 → 알로에젤·크림 옆에 바세린 탁 내려놓기</td><td>끝 동작 = 바세린을 놓은 손 → 파트 3 첫 컷에서 이 손이 입술로</td><td class="line">오늘 세수하고 <span class="k">손바닥에서</span> 섞어 보세요. <span class="p1">/</span> 그래도 입가가 하얗게 일어나면, <span class="p2">//</span> 마지막은 <span class="k">바세린</span>.<br><span class="small">(숏폼용 끝: 오늘 세수하고 <b>손바닥에서</b> 섞어 보세요. 구독하면 보습템 뒷면까지 읽어 드려요.)</span></td><td><span class="tone tN">평소</span> 다정 → 마지막 단어 세게</td><td>오늘 손바닥에서 섞기</td><td>뮤즈</td></tr>
+
+<tr class="sec"><td colspan="9">파트 3 · 바세린 (→ 숏폼3, 회색 줄 빼면 약 29초)</td></tr>
+<tr><td class="c">22</td><td class="t">1:34<br>4초</td><td><span class="L P">P 훅</span></td><td>ⓑ 입술 각질 극접사 1초 정지 → 피 한 방울 그래픽(실제 상처 X) → 놀란 캐릭터 스티커</td><td>21에서 바세린 놓은 손이 입술로 올라가는 동작 → 입술 극접사</td><td class="line">입술 각질, <span class="p1">/</span> 뜯으면 <span class="k">피 나고</span>, 안 뜯으면 거슬리죠<span class="up">↗</span> <span class="p2">//</span> 바세린 듬뿍 발라도 그대로면, <span class="p1">/</span> 양을 <span class="k">거꾸로</span> 쓰신 거예요.</td><td><span class="tone tSl">느리게</span> → 세게 2번</td><td>상단 박스: 뜯어버리고 싶은 입술 각질! <span class="bad">바세린 양</span>부터 바꿔 드리겠습니다 <span class="ref">공감 ⓒ</span></td><td>뮤즈</td></tr>
+<tr><td class="c">23</td><td class="t">1:38<br>6초</td><td><span class="L P">P</span></td><td>ⓑ 바세린 통 뒤집어 전성분 한 줄 → 숫자 자막 "77~93%"</td><td>22에서 입술의 손이 내려와 통을 뒤집음</td><td class="line">성분은 막을 만드는 <span class="p1">/</span> <span class="k u">페트롤라툼 하나</span>. <span class="p2">//</span> 얇은 막으로도 수분 증발이 <span class="p1">/</span> <span class="k u">77에서 93%</span> 줄었다는 연구가 있어요.</td><td>숫자 <span class="tone tSl">느리게</span><span class="tone tS">세게</span></td><td>0.1mm 막 · 연구 결과 · 4명 대상 · 1971 (J. Soc. Cosmet. Chem.) <span class="ref">근거 ⑤⑥</span></td><td>실물</td></tr>
+<tr><td class="c">24</td><td class="t">1:44<br>3초</td><td><span class="L E">E</span></td><td>ⓑ 입술 껍질 만지작거리다 뜯으려는 손 → 정지, ⓐ 모델 "아…" 표정</td><td>23에서 통 내려놓은 손이 다시 입술로</td><td class="line">뜯고, <span class="p1">/</span> 또 일어나고, <span class="p1">/</span> 또 뜯고. <span class="p2">//</span> 저도 그 <span class="k">무한 반복</span>이었어요.</td><td>점점 <span class="tone tF">빠르게</span> → 한숨</td><td>뜯고 → 또 일어나고 → 또 뜯고</td><td>뮤즈</td></tr>
+<tr><td class="c">25</td><td class="t">1:47<br>8초</td><td><span class="L S">S</span></td><td>ⓐ 정면 고정: ① 손끝에 쌀알만큼 ② 손가락끼리 비비기 ③ 입가 톡톡 ④ 코 옆 톡톡 ⑤ 입술 톡톡</td><td>24에서 멈춘 손이 입술에서 떨어져 바세린 통으로</td><td class="line">얇아도 되니까 <span class="k">쌀알만큼만</span>, <span class="p1">/</span> <span class="k">맨 마지막</span>에. <span class="p1">/</span> 손끝으로 녹여서 입가, 코 옆, 입술처럼 하얗게 일어나는 곳에만 톡톡. <span class="p1">/</span> 껍질은 뜯지 말고 <span class="k">얹기만</span>요.</td><td><span class="tone tF">빠르게</span> 리듬, 톡톡에 맞춰</td><td>① 맨 마지막 ② 쌀알 ③ 건조한 곳만</td><td>뮤즈</td></tr>
+<tr class="lf"><td class="c">26</td><td class="t">1:55<br>10초</td><td><span class="L S">S+</span></td><td>ⓒ 손등에 쌀알 vs 콩알 → 세 제품 순서대로 놓기 → ⓑ 자기 전 입술에 얹는 접사</td><td>25에서 톡톡 하던 손끝을 손등에 찍음</td><td class="line">양은 <span class="u">쌀알 하나</span>면 충분해요. <span class="p1">/</span> 순서는 늘 같아요. 물 같은 것 먼저, 크림, <span class="p1">/</span> 막은 덮는 역할이라 <span class="k">맨 마지막</span>. <span class="p2">//</span> 입술이 트면 자기 전에 한 번 더 얹어 두세요. <span class="p1">/</span> 다만 갈라져서 피가 날 정도면 바세린만으론 부족할 수 있어요. 그땐 약국이나 피부과에 물어보세요.</td><td><span class="tone tN">평소</span>, 마지막 두 문장은 차분히(강조 없음)</td><td>물 → 크림 → 막</td><td>실물+뮤즈</td></tr>
+<tr><td class="c">27</td><td class="t">2:05<br>3초</td><td><span class="L B">B</span></td><td>ⓐ 아침 깨끗한 베개, 모델 입가 만지며 미소 (같은 옷)</td><td>시계 0.5초 → 아침</td><td class="line">베개도 <span class="k">안 번들거리고</span>, <span class="p1">/</span> 한 통을 오래 써요.</td><td><span class="tone tN">평소</span> 미소</td><td>번들 없이 · 오래</td><td>뮤즈</td></tr>
+<tr><td class="c">28</td><td class="t">2:08<br>3초</td><td><span class="L V">증거</span></td><td>ⓒ 주방 저울에 쌀알 양 → 통 무게·가격 → 계산 자막</td><td>27에서 입가 만진 손끝을 저울에 올림</td><td class="line"><span class="y">[직접 재 보니 한 줄. 예: 직접 재 보니 쌀알 <span class="u">0.○g</span>, 한 번에 <span class="k">○원</span>.]</span></td><td>숫자 <span class="tone tSl">느리게</span></td><td>쌀알 ○g · 1회 ○원</td><td>실촬영만</td></tr>
+<tr><td class="c">29</td><td class="t">2:11<br>3초</td><td><span class="L A">A</span></td><td>ⓑ 바세린 쌀알만큼 덜어 손끝에 올린 채 정지</td><td>28 저울에서 손끝을 들어 올리는 동작</td><td class="line">오늘 밤, <span class="p1">/</span> <span class="k">쌀알 하나</span>만 덜어 보세요.<br><span class="small">(숏폼용 끝: 오늘 밤 <b>쌀알 하나</b>만 덜어 보세요. 구독하면 보습템 뒷면까지 읽어 드려요.)</span></td><td><span class="tone tN">평소</span> 다정</td><td>오늘 밤 쌀알 하나</td><td>뮤즈</td></tr>
+
+<tr class="sec"><td colspan="9">마무리 (롱폼만)</td></tr>
+<tr class="lf"><td class="c">30</td><td class="t">2:14<br>7초</td><td><span class="L X">정리</span></td><td>ⓒ 세 제품 순서대로 나란히 → ⓐ 모델 정면</td><td>29의 손끝 바세린을 통에 닫고 세 통을 나란히</td><td class="line">정리하면, <span class="p1">/</span> 팩은 통에 손 넣지 말고 <span class="k">겹쳐서</span>. <span class="p1">/</span> 알로에젤은 쓰던 크림이랑 <span class="k">손바닥에서</span>. <span class="p1">/</span> 바세린은 <span class="k">쌀알만큼</span>, 맨 마지막에.</td><td><span class="tone tN">평소</span>, 세 개 같은 리듬</td><td>팩 → 알로에젤 → 바세린</td><td>실물+뮤즈</td></tr>
+<tr class="lf"><td class="c">31</td><td class="t">2:21<br>5초</td><td><span class="L A">기대</span></td><td>ⓐ 모델 정면 미소 → 채널 로고</td><td>30 정면에서 그대로</td><td class="line">구독하면 싼 보습템, <span class="p1">/</span> <span class="k">뒷면까지</span> 읽어 드릴게요. <span class="p2">//</span> 쓴 제품은 고정 댓글에 있어요.</td><td><span class="tone tN">평소</span> 다정</td><td>쉬운피부</td><td>뮤즈</td></tr>
+<tr><td></td><td class="t">2:26</td><td colspan="7">끝</td></tr>
+</table>
+
+<h2 class="pb">5. 뮤즈에 넣는 법과 프롬프트</h2>
+<div class="gbox"><b>순서</b><br>
+① 2분을 한 번에 만들지 말고 <b>컷 하나씩</b>(2~9초) 만들어 편집에서 이어 붙이기. 한 번에 만들면 장면·얼굴이 제멋대로 바뀌어요.<br>
+② 먼저 <b>인물 기준 이미지 1장</b>(정면, 흰 티·헤어밴드, 세면대 앞)을 만들고, 모든 컷에 이 이미지 + 그 컷에 나오는 제품 실물 사진을 같이 첨부.<br>
+③ 이미지→영상 방식이 되면 <b>앞 컷 마지막 프레임을 다음 컷 첫 프레임</b>으로. 이게 "이어지는 법" 칸을 지키는 가장 확실한 방법이에요.<br>
+④ 아래 공통 블록을 모든 컷 프롬프트 맨 앞에 그대로 붙이고, 뒤에 컷별 줄을 붙이기.<br>
+⑤ 뮤즈 목소리가 강약을 못 살리면(밋밋하면), 목소리는 끄고 정준님이 2번 표기법대로 폰으로 읽어 녹음해 시안에 얹어 보세요. 시안 판단은 그게 더 정확해요. 최종본은 모델 목소리(AI 목소리 금지 원칙).<br>
+⑥ "실물" 컷은 뮤즈로 만들지 말고 실물을 폰으로 3~4초 찍어 넣기. 글자는 전부 편집에서.</div>
+
+<h3>공통 블록 (모든 컷 맨 앞에 복사)</h3>
+<div class="pr">Use the attached character reference image for the SAME woman in every shot: Korean woman in her 30s, hair tied back with a white headband, plain white short-sleeve T-shirt, no accessories, natural skin texture, no beauty filter.
+Same location every shot: small bright bathroom vanity, white tiles, round mirror behind her, soft daylight from the left plus one warm lamp.
+Vertical 9:16, real smartphone footage look, steady tripod, motion starts from the very first frame.
+Products: show ONLY the products in the attached photos, exactly as they look. Never invent, rename or combine products (e.g. no "Vaseline aloe gel"). Keep labels turned away or out of focus. No text, no subtitles, no logos on screen. No background music.
+Voice (if enabled): Korean, casual friendly tone like talking to a friend. Words in [[double brackets]] are said LOUDER and higher with a tiny pause before them; everything else relaxed and normal. "/" = 0.3s pause, "//" = 0.7s pause, "↗" = rising question tone.</div>
+
+<h3>컷별 줄 (공통 블록 뒤에 붙이기)</h3>
+<table>
+<tr><th style="width:5%">컷</th><th style="width:14%">첨부</th><th style="width:43%">화면 프롬프트</th><th>대사 (목소리 켤 때)</th></tr>
+<tr><td class="c">1</td><td>인물 + ① 팩</td><td>Extreme close-up of her cheek: the edge of a sheet mask has dried out, turned white and is curling up. Her fingertip taps the lifted edge. 1.2 seconds.</td><td>[[섞지 마세요.]] (단호하게, 첫 음절부터 크게)</td></tr>
+<tr><td class="c">2</td><td>인물 + ① 팩 + ② 젤크림</td><td>Start: last frame of cut 1. Same hand moves down, picks up a spatula with gel cream and moves it toward the open sheet-mask tub, then stops in mid-air. Close-up on hands. 3 seconds.</td><td>다이소 팩, 알로에젤, 바세린↗ / 섞어 쓰면 더 촉촉한 줄 알았죠↗</td></tr>
+<tr><td class="c">3</td><td>인물 + ①③④</td><td>Start: last frame of cut 2. Medium shot from the chest up, facing camera. She shakes her head with a small smile and places three products on the counter one by one: tap, tap, tap. 4 seconds.</td><td>저도요. / 근데 뒷면이랑 소비자원 조사까지 찾아보니까 // 문제는 섞는 게 아니라, [[순서]]랑 / [[양]]이었어요.</td></tr>
+<tr><td class="c">5</td><td>인물 + ① 팩</td><td>Extreme close-up of the drying, curling sheet-mask edge on her cheek, a hair dryer blowing in the background. 2 seconds.</td><td>팩, 머리 말리다 보면 // [[벌써 바싹]] 마르죠↗</td></tr>
+<tr><td class="c">6</td><td>인물 + ① 팩</td><td>Start: last frame of cut 5, zoom out. Medium shot, she turns off the hair dryer and touches the sheet mask on her cheek, looking at camera. 2 seconds.</td><td>젤크림 섞으셨다면, / 이거 [[하나만]] 바꾸세요.</td></tr>
+<tr><td class="c">7</td><td>인물 + ① 팩 + ② 젤크림</td><td>Start: her hand from cut 6 comes down into frame. Close-up: she dips a bare finger into the sheet-mask tub and stirs gel cream into the essence. 5 seconds.</td><td>통에 손가락 넣어 섞는 거요. / 손 많이 탄 테스터 화장품, // [[3개 중 1개]]가 세균 기준 초과였대요.</td></tr>
+<tr><td class="c">8</td><td>인물</td><td>Start: she lifts the sticky finger out of the tub up to her face. Medium shot, she looks at the finger with an awkward, embarrassed smile. 2 seconds.</td><td>저도… / 그렇게 퍼 썼어요. (작게, 머쓱하게)</td></tr>
+<tr><td class="c">9</td><td>인물 + ① 팩 + ② 젤크림</td><td>Start: she wipes her finger and picks up the gel cream. Close-up sequence, about 1.5 seconds each: thin layer of gel cream spread on cheek; tweezers lift a sheet from the tub; sheet placed on face; palms press it gently. 7 seconds.</td><td>[[섞지 말고, 겹치세요.]] / 젤크림 콩알 두 개만큼 얇게 펴고, / 그 위에 시트. / 손바닥으로 꾹꾹. (빠르게)</td></tr>
+<tr><td class="c">11</td><td>인물 + ① 팩</td><td>Close-up: her hand closes the clean sheet-mask tub lid with a click. 3 seconds.</td><td>통에 손이 안 들어가니까, / [[마지막 장까지]] 깨끗해요.</td></tr>
+<tr><td class="c">13</td><td>인물 + ① 팩 + ③ 알로에젤</td><td>Medium shot, she smiles at camera, her hand moves from the sheet-mask tub to pick up the aloe gel tub and holds it. 4 seconds.</td><td>오늘 밤엔 [[겹쳐]] 붙여 보세요. / 근데 팩은 매일 못 하잖아요. // 팩 없는 날엔, [[알로에젤]].</td></tr>
+<tr><td class="c">14</td><td>인물 + ③ 알로에젤</td><td>Start: last frame of cut 13. Extreme close-up of her cheek where clear aloe gel has dried; skin looks tight with fine lines. Cut to medium shot: she touches her cheek and frowns. 3 seconds.</td><td>알로에젤, 마르면 [[막 씌운 것처럼]] 땡기죠↗ // 같이 바를 건, [[이미 집에]] 있어요.</td></tr>
+<tr><td class="c">16</td><td>인물 + ③ 알로에젤</td><td>Close-up: she applies another layer of aloe gel and rubs; it pills into small white flakes on the cheek. Medium shot: she sighs. 4 seconds.</td><td>그래서 덧바르면 / 때처럼 밀리고. // 저도 [[딱]] 그랬어요. (한숨)</td></tr>
+<tr><td class="c">17</td><td>인물 + ③ 알로에젤 + 무지 크림</td><td>Start: she wipes her cheek and opens her palm to camera. Close-up sequence: pea-sized aloe gel in palm; pea-sized cream next to it; palms rub together; damp face; presses on cheeks, forehead, chin. 9 seconds.</td><td>섞을 건 / [[쓰던 크림]]이면 돼요. / 손바닥에 알로에젤 콩알 하나, 크림 콩알 하나, [[1대1]]. / 세수하고 바로, [[물기 있을 때]] 꾹꾹. (빠르게)</td></tr>
+<tr><td class="c">21</td><td>인물 + ③ + 무지 크림 + ④ 바세린</td><td>Medium shot, she smiles and puts a Vaseline jar down next to the aloe gel and cream with a tap. 4 seconds.</td><td>오늘 세수하고 [[손바닥에서]] 섞어 보세요. / 그래도 입가가 하얗게 일어나면, // 마지막은 [[바세린]].</td></tr>
+<tr><td class="c">22</td><td>인물 + ④ 바세린</td><td>Start: her hand leaves the Vaseline jar and rises to her lips. Extreme close-up of dry, flaky lips, hold still for 1 second. No blood, no wound. 4 seconds.</td><td>입술 각질, / 뜯으면 [[피 나고]], 안 뜯으면 거슬리죠↗ // 바세린 듬뿍 발라도 그대로면, / 양을 [[거꾸로]] 쓰신 거예요.</td></tr>
+<tr><td class="c">24</td><td>인물</td><td>Close-up: her fingers fiddle with a flake on her lip and are about to peel it, then freeze. Medium shot: she goes "ah…" with a regretful face. 3 seconds.</td><td>뜯고, / 또 일어나고, / 또 뜯고. // 저도 그 [[무한 반복]]이었어요.</td></tr>
+<tr><td class="c">25</td><td>인물 + ④ 바세린</td><td>Fixed medium shot facing camera: she takes a rice-grain amount of Vaseline on a fingertip, warms it between fingers, then gently pats the corners of her mouth, beside the nose, and her lips. 8 seconds.</td><td>얇아도 되니까 [[쌀알만큼만]], / [[맨 마지막]]에. / 손끝으로 녹여서 입가, 코 옆, 입술처럼 하얗게 일어나는 곳에만 톡톡. / 껍질은 뜯지 말고 [[얹기만]]요.</td></tr>
+<tr><td class="c">27</td><td>인물</td><td>Next morning, same outfit and bathroom light. Medium shot: clean pillow in the foreground, she touches the corner of her mouth and smiles. 3 seconds.</td><td>베개도 [[안 번들거리고]], / 한 통을 오래 써요.</td></tr>
+<tr><td class="c">29</td><td>인물 + ④ 바세린</td><td>Close-up: a rice-grain amount of Vaseline on her fingertip, hand held still toward camera. 3 seconds.</td><td>오늘 밤, / [[쌀알 하나]]만 덜어 보세요.</td></tr>
+<tr><td class="c">31</td><td>인물</td><td>Medium shot facing camera, warm smile, slight nod. 5 seconds.</td><td>구독하면 싼 보습템, / [[뒷면까지]] 읽어 드릴게요. // 쓴 제품은 고정 댓글에 있어요.</td></tr>
+</table>
+<p class="small">뮤즈로 만드는 컷 20개, 실물 컷 6개, 실물+뮤즈 섞는 컷 2개(26·30), 실촬영만(증거) 3개. 증거 컷(12·20·28)은 실제 결과라 시안에선 빈 화면 + "결과 자리" 자막으로 두세요. 대사 칸의 [[ ]]는 대본 표의 빨간 글씨와 같은 곳이에요.</p>
+
+<h2>6. 모델에게 넘길 때 (크몽 셀프캠)</h2>
+<ul>
+<li>이 PDF의 1·2·3·4번과 7번 제품표만 보내기. 5번(뮤즈)은 빼도 돼요.</li>
+<li>녹음: 촬영 끝나고 따로, 2번 표기법대로. <b>빨간 글씨만 세게, 나머지는 평소처럼</b>을 한 번 더 강조. 강조를 조금 더 세게 / 조금 덜 세게 두 버전으로 받으면 편집에서 골라 쓸 수 있어요.</li>
+<li>촬영은 앵글별로 몰아서(정면 → 손 극접사 → 탑뷰) 찍어도 되지만, 컷마다 <b>앞뒤 1초 여유</b>와 "이어지는 법" 칸의 시작·끝 동작은 꼭 지키기.</li>
+<li>옷·머리·조명 위치는 첫날 사진 찍어 두고 다음 날 아침 컷(12·27)도 똑같이.</li>
+<li>효능 말("주름 없어짐·재생") 금지, 라벨 정면은 흐리게, 전날 귀 뒤 패치 테스트, 연예인·남의 사진 쓰지 않기.</li>
+<li>AI 초안이니 촬영 전 3문장 이상 내 말로 고치고 스톱워치로 읽어 확인(파트당 30초 안).</li>
+</ul>
+
+<h2 class="pb">7. 제품 링크 (54번 그대로)</h2>
+<table>
+<tr><th style="width:24%">제품</th><th style="width:14%">가격(확인 시점)</th><th style="width:30%">링크</th><th>메모</th></tr>
+<tr><td>VT PDRN 톤온 젤리 스킨팩 60매입 (다이소)</td><td>5,000원</td><td><a href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1083991">다이소몰 상품 페이지</a></td><td>1223배 참고 영상(코무덕이)에서 쓴 바로 그 팩. 영상 설명란에 제품명이 적혀 있음</td></tr>
+<tr><td>VT PDRN 톤온 캡슐 젤 크림 50ml (다이소)</td><td>5,000원</td><td>다이소몰에서 "톤온 캡슐 젤 크림" 검색 (상품 페이지 주소는 확인 못 함)</td><td>같은 영상에서 섞은 젤크림. 집에 있는 젤크림이면 아무거나 돼요</td></tr>
+<tr><td>과일나라 알로에베라 모이스처 아쿠아 수딩 젤 300ml (다이소)</td><td>다이소몰에서 확인</td><td><a href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57693">다이소몰 상품 페이지</a></td><td>개봉 후 12개월 표기. 뒷면 전성분은 촬영 때 직접 읽기</td></tr>
+<tr><td>바세린 퓨어 스킨 젤리 오리지널 100ml</td><td>SSG에서 확인</td><td><a href="https://www.ssg.com/item/itemView.ssg?itemId=0000007883214">SSG 상품 페이지</a> · <a href="https://www.coupang.com/vp/products/8473869413">쿠팡(40g)</a></td><td>SSG 상품 정보에 전성분 "페트롤라툼 100%" 표기 확인</td></tr>
+<tr><td>평소 쓰는 크림 · 스패출러 · 주방 저울(0.1g)</td><td>—</td><td>집에 있는 것</td><td>새로 사지 않기(내돈내산 그대로)</td></tr>
+</table>
+<p class="small">가격·재고는 바뀔 수 있어 촬영 전 다시 확인해 주세요. 쿠팡 파트너스로 쓰려면 정준님 계정에서 파트너스 링크로 바꾸고 "쿠팡 파트너스 활동으로 수수료를 받을 수 있음" 문구를 같이 넣어야 해요.</p>
+
+<h2>8. 증거 링크 (54번 그대로)</h2>
+<table>
+<tr><th style="width:8%">번호</th><th style="width:42%">대본 속 말</th><th>출처 링크</th></tr>
+<tr><td>근거 ①</td><td>손 많이 탄 테스터 화장품 3개 중 1개가 세균 기준 초과 (42개 중 14개)</td><td>한국소비자원 조사 보도 <a href="https://news.mtn.co.kr/news-detail/2018010910574857845">MTN 2018.1.9</a> · <a href="https://www.khan.co.kr/article/201801091202001/amp">경향신문</a></td></tr>
+<tr><td>근거 ②</td><td>시트팩 시간은 뒷면대로 (대부분 브랜드 10분 이상 권장)</td><td><a href="https://www.vogue.co.kr/?p=651911">보그코리아 2025.7.15 기사</a> · 제품 뒷면</td></tr>
+<tr><td>근거 ③</td><td>전성분은 많이 든 순서로 적는다 (1% 이하는 순서 예외)</td><td><a href="https://koreascience.kr/article/JAKO201348335954097.pdf">대한화장품학회지 논문(전성분 표시제)</a></td></tr>
+<tr><td>근거 ④</td><td>알로에젤엔 유분이 없어 혼자 쓰면 수분이 날아갈 수 있다 · 알로에젤 전성분 예</td><td><a href="https://www.allurekorea.com/?p=244914">얼루어코리아 알로에 겔 기사</a> · <a href="https://incidecoder.com/products/skinfood-aloe-vera-93-soothing-gel">INCIDecoder 알로에 수딩젤 전성분</a></td></tr>
+<tr><td>근거 ⑤</td><td>바세린 오리지널 전성분 = 페트롤라툼 100%</td><td><a href="https://www.ssg.com/item/itemView.ssg?itemId=0000007883214">SSG 상품 정보</a></td></tr>
+<tr><td>근거 ⑥</td><td>0.1mm 막에서 수분 증발 77~93% 감소 (1971, 4명)</td><td><a href="https://library.scconline.org/v022n06/42">J. Soc. Cosmet. Chem. 22권 6호</a> · 반론 연구 <a href="https://pubmed.ncbi.nlm.nih.gov/1564142">PubMed 1564142</a></td></tr>
+<tr><td>공감 ⓐ</td><td>팩이 머리 말리는 사이 바싹 마른다 · 좋아요 1위 "젤크림 바르고 겉에 붙이세요"</td><td><a href="https://www.youtube.com/shorts/e9EMQwTe08Y">코무덕이 다이소 팩 영상 댓글</a></td></tr>
+<tr><td>공감 ⓑ</td><td>알로에젤 단독은 막 생기듯 당기고, 많이 바르면 때처럼 밀린다</td><td><a href="https://glowpick.com/products/80325/reviews">글로우픽 알로에 수딩젤 리뷰</a></td></tr>
+<tr><td>공감 ⓒ</td><td>입술 각질 뜯고 또 일어나는 무한루프 · 바세린으로 안 되는 각질도 있다</td><td><a href="https://www.youtube.com/watch?v=mFh6KRO0LqM">뭔몽 입술 영상과 댓글</a></td></tr>
+<tr><td>초반 구성</td><td>상단 약속 박스 · 고정관념 뒤집기 · 극접사 첫 컷</td><td><a href="https://www.youtube.com/channel/UCwSTmrWatDW43axndm1fT_Q">짤룩 채널</a> (예: <a href="https://www.youtube.com/shorts/WCz7BiOsGGo">복코 1126만</a>, <a href="https://www.youtube.com/shorts/xmCsMnDi6SQ">손 102만</a>)</td></tr>
+</table>
+<p class="small">업로드: 제목 ★섞지 마세요! 다이소 팩·알로에젤·바세린, 순서랑 양만 바꿔 드릴게요 · 썸네일 "섞기 전에 뒷면부터" · #다이소화장품 #알로에젤 #바세린 #피부관리꿀팁 #쉬운피부 · 영상 설명란·고정 댓글에 근거 ①⑤⑥ 링크. 연구 수치는 성분 실험으로만 말하고 제품 효능처럼 말하지 않아요.</p>
+</body></html>
