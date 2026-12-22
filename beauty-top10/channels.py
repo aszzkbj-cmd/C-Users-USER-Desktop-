@@ -112,7 +112,7 @@ def page(today, rows, covered, analysis, n_ex=0):
 <p class=lead>플레이보드 11월 뷰티 조회수 순위 101개 채널 중 {covered}개 확인 · 최근 {DAYS}일 업로드 영상 {len(rows)}개를 <b>조회수 순</b>으로.{f' 뷰티가 아닌 영상 {n_ex}개는 뺐습니다.' if n_ex else ''}</p>
 <table><thead><tr><th>#</th><th>영상</th><th>조회수</th><th>구독자 대비</th></tr></thead><tbody>{trs}</tbody></table>
 {f'<h2>TOP10 주제 분석</h2><p>{e(a.get("summary",""))}</p><ol class=ex>{pat}</ol>' if a else ''}
-{f'<h2>우리 채널(4050 안티에이징·남자 그루밍)에 가져올 주제</h2><ol class=ex>{tops}</ol>' if tops else ''}
+{f'<h2>쉬운피부에 가져올 주제</h2><ol class=ex>{tops}</ol>' if tops else ''}
 """
 
 
