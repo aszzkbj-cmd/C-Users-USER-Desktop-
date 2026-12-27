@@ -29,7 +29,7 @@ def page(today, items):
     return f"""<div style="page-break-before:always"></div>
 <style>.st{{font-weight:900;color:#e0245e;width:34px}} .act{{list-style:none;padding-left:4px;margin:2px 0}} .act li{{margin:2px 0}} .sc{{margin-bottom:14px;page-break-inside:avoid}}</style>
 <h1>오늘의 추천 3개 · 대본과 할 일 · {today}</h1>
-<p class=lead>쉬운피부 쇼츠용 초안 · <b>40~60대 시청자 기준</b>(고민: 건조·잡티·탄력·민감, 나이 불안 표현 금지)(PESBEA, 소리 내어 30초 미만). AI 초안이니 3문장 이상 내 말로 고치고 "직접 해 보니" 한 줄을 넣은 뒤 스톱워치로 읽어 보세요. 화장품 효능은 단정하지 않고 비교 촬영으로만 보여 줍니다.</p>
+<p class=lead>쉬운피부 쇼츠용 초안 · <b>40~60대 시청자 기준</b>(40대·50대·60대 모두, 고민: 건조·잡티·탄력·민감, 나이 불안 표현 금지)(PESBEA, 소리 내어 30초 미만). AI 초안이니 3문장 이상 내 말로 고치고 "직접 해 보니" 한 줄을 넣은 뒤 스톱워치로 읽어 보세요. 화장품 효능은 단정하지 않고 비교 촬영으로만 보여 줍니다.</p>
 {''.join(out)}"""
 
 
