@@ -11,7 +11,7 @@ analysis.json 형식: {"summary":"한 줄 요약", "patterns":["공통점",...],
 """
 import datetime as dt, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from top10 import get, chunks, fmt, is_short
+from top10 import get, chunks, fmt, is_short, age_signal, age_tag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS = 7
@@ -89,7 +89,7 @@ def collect(today, ids):
                          "views": views, "likes": int(st.get("likeCount", 0)),
                          "comments": int(st.get("commentCount", 0)), "subs": subs.get(cid, 0),
                          "score": round(views / subs[cid], 2) if subs.get(cid) else 0,
-                         "shorts": is_short(v["contentDetails"]["duration"]),
+                         "shorts": is_short(v["contentDetails"]["duration"]), "age": age_signal(sn),
                          "url": f"https://www.youtube.com/watch?v={v['id']}"})
     rows.sort(key=lambda r: r["views"], reverse=True)
     return rows, len(chans)
@@ -100,9 +100,17 @@ def page(today, rows, covered, analysis, n_ex=0):
     trs = "".join(
         f"<tr><td class=rank>{i+1}</td><td><a href=\"{e(r['url'])}\">{e(r['title'])}</a>"
         f"<div class=sub>{e(r['channel'])} (플레이보드 {r['rank']}위) · {r['published']} · "
-        f"{'쇼츠' if r['shorts'] else '롱폼'} · 댓글 {r['comments']:,}</div></td>"
+        f"{'쇼츠' if r['shorts'] else '롱폼'} · 댓글 {r['comments']:,}{age_tag(r)}</div></td>"
         f"<td class=num><b>{fmt(r['views'])}</b></td><td class=num>{r['score']}배</td></tr>"
         for i, r in enumerate(rows[:10]))
+    aged = [r for r in rows if r.get("age")][:5]
+    age_trs = "".join(
+        f"<tr><td class=rank>{i+1}</td><td><a href=\"{e(r['url'])}\">{e(r['title'])}</a>"
+        f"<div class=sub>{e(r['channel'])} · {'쇼츠' if r['shorts'] else '롱폼'}{age_tag(r)}</div></td>"
+        f"<td class=num><b>{fmt(r['views'])}</b></td><td class=num>{r['score']}배</td></tr>"
+        for i, r in enumerate(aged))
+    age_tbl = (f"<h2>그중 40~60 신호 있는 영상 TOP5</h2><table><tbody>{age_trs}</tbody></table>"
+               if aged else "<p class=sub>이번 주 101개 채널 영상 중 제목·설명·태그에 40~60 신호가 있는 영상이 없습니다.</p>")
     a = analysis or {}
     pat = "".join(f"<li>{e(p)}</li>" for p in a.get("patterns", []))
     tops = "".join(f"<li><b>{e(t['title'])}</b><div class=sub>근거: {e(t.get('why',''))} · 찍는 법: {e(t.get('how',''))}</div></li>"
@@ -111,8 +119,9 @@ def page(today, rows, covered, analysis, n_ex=0):
 <h1>뷰티 상위 101개 채널 · 이번 주 조회수 TOP10 · {today}</h1>
 <p class=lead>플레이보드 11월 뷰티 조회수 순위 101개 채널 중 {covered}개 확인 · 최근 {DAYS}일 업로드 영상 {len(rows)}개를 <b>조회수 순</b>으로.{f' 뷰티가 아닌 영상 {n_ex}개는 뺐습니다.' if n_ex else ''}</p>
 <table><thead><tr><th>#</th><th>영상</th><th>조회수</th><th>구독자 대비</th></tr></thead><tbody>{trs}</tbody></table>
+{age_tbl}
 {f'<h2>TOP10 주제 분석</h2><p>{e(a.get("summary",""))}</p><ol class=ex>{pat}</ol>' if a else ''}
-{f'<h2>쉬운피부에 가져올 주제</h2><ol class=ex>{tops}</ol>' if tops else ''}
+{f'<h2>쉬운피부(40~60대 시청자)에 가져올 주제</h2><ol class=ex>{tops}</ol>' if tops else ''}
 """
 
 

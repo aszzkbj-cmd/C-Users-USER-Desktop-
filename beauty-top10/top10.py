@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""매일 뷰티 인기영상 TOP10 (국내, 쉬운피부: 일반인 누구나 쉬운 피부 관리)
+"""매일 뷰티 인기영상 TOP10 (국내, 쉬운피부: 40~60대 시청자 기준, 2026-12-27 정준님 요청)
 
 짤컷 지침의 주제 탐색 기준을 따른다:
 - 블링 '알고리즘 타는 영상'처럼 구독자 대비 조회수(아웃라이어 점수)가 높은 영상
@@ -21,17 +21,28 @@ API = "https://www.googleapis.com/youtube/v3/"
 KEY = os.environ.get("YOUTUBE_API_KEY", "")
 
 # 시드 키워드 (내 장르). 검색 1회 = 100단위라 10개 이하로 유지.
-KEYWORDS = [
-    "피부관리 꿀팁",
-    "건조한 피부",
-    "다이소 화장품",
-    "올리브영 추천템",
-    "쿠팡 화장품 추천",
-    "스킨케어 루틴",
-    "모공 관리",
-    "각질 관리",
-    "남자 스킨케어",
+KEYWORDS = [   # 2026-12-27: 40~60대 시청자 기준 (12/9 일반 기준 9개 대체)
+    "40대 피부관리",
+    "50대 피부관리",
+    "60대 피부관리",
+    "중년 스킨케어",
+    "갱년기 피부",
+    "기미 잡티",
+    "피부 탄력 관리",
+    "건조한 피부 보습",
+    "민감성 피부 관리",
 ]
+# 유튜브 공개 데이터에는 영상별 시청자 나이가 없다. 그래서 제목·설명·태그에
+# 아래 단어가 있으면 '40~60 신호'로 표시한다(검색어와 별개로 영상마다 확인).
+AGE_WORDS = ["40대", "50대", "60대", "4050", "5060", "중년", "갱년기", "엄마", "어머니", "시어머니",
+             "주름", "탄력", "기미", "잡티", "검버섯", "처짐", "팔자", "목주름", "노화", "동안", "안티에이징"]
+
+
+def age_signal(sn):
+    text = " ".join([sn.get("title", ""), sn.get("description", "")[:600], " ".join(sn.get("tags", []))])
+    return [w for w in AGE_WORDS if w in text]
+
+
 DAYS = 30            # 최근 며칠 안에 올라온 영상
 MIN_VIEWS = 10_000   # 너무 작은 영상 제외
 MIN_SUBS = 100       # 구독자 비공개·0 채널 제외
@@ -96,6 +107,7 @@ def collect(today):
             "score": round(views / sub, 1),
             "shorts": is_short(dur),
             "keywords": sorted(found[v["id"]]),
+            "age": age_signal(sn),
             "url": f"https://www.youtube.com/watch?v={v['id']}",
             "thumb": sn["thumbnails"].get("medium", {}).get("url", ""),
         })
@@ -139,6 +151,11 @@ def extra_html(extra):
     return "".join(out)
 
 
+def age_tag(r):
+    a = r.get("age") or []
+    return f" · <b style='color:#e0245e'>40~60 신호: {html.escape(', '.join(a[:4]))}</b>" if a else ""
+
+
 def render(today, rows, extra=None):
     top = rows[:10]
     shorts = [r for r in rows if r["shorts"]][:5]
@@ -148,7 +165,7 @@ def render(today, rows, extra=None):
         e = html.escape
         kind = "쇼츠" if r["shorts"] else "롱폼"
         return f"""<tr><td class=rank>{i}</td>
-<td><a href="{e(r['url'])}">{e(r['title'])}</a><div class=sub>{e(r['channel'])} · {r['published']} · {kind} · 키워드: {e(', '.join(r['keywords']))}</div></td>
+<td><a href="{e(r['url'])}">{e(r['title'])}</a><div class=sub>{e(r['channel'])} · {r['published']} · {kind} · 키워드: {e(', '.join(r['keywords']))}{age_tag(r)}</div></td>
 <td class=num><b>{r['score']}배</b></td><td class=num>{fmt(r['views'])}</td><td class=num>{fmt(r['subs'])}</td></tr>"""
 
     def table(title, rs):
@@ -173,12 +190,13 @@ td{{border-bottom:1px solid #e5e5e5;padding:6px 4px;vertical-align:top}} a{{colo
 .ex li{{margin:4px 0}} .num{{text-align:right;white-space:nowrap}} .note{{margin-top:18px;color:#666;font-size:10px;line-height:1.6}}
 </style></head><body>
 <h1>오늘의 뷰티 인기영상 TOP10 · {today}</h1>
-<p class=lead>국내 · 최근 {DAYS}일 업로드 · 조회수 {fmt(MIN_VIEWS)} 이상 · <b>구독자 대비 조회수(아웃라이어)</b> 높은 순. 후보 {len(rows)}개 중 선별.</p>
+<p class=lead><b>40~60대 시청자 기준</b> · 국내 · 최근 {DAYS}일 업로드 · 조회수 {fmt(MIN_VIEWS)} 이상 · <b>구독자 대비 조회수(아웃라이어)</b> 높은 순. 후보 {len(rows)}개 중 선별.</p>
 {table("전체 TOP10", top)}
 {table("쇼츠 TOP5", shorts)}
 {table("롱폼 TOP5", longs)}
 {extra_html(extra)}
 <p class=note>보는 법: "구독자 대비 5배"는 채널 구독자보다 조회수가 5배 많다는 뜻으로, 알고리즘이 밀어 준 영상(블링의 '알고리즘 타는 영상'과 같은 기준)입니다.
+<b>40~60대 판단 기준:</b> 유튜브 공개 데이터에는 영상별 시청자 나이가 없어서, ① 검색어를 40~60대가 찾는 말(나이·중년·갱년기·기미·탄력 등)로 정하고 ② 영상마다 제목·설명·태그에 나이·고민 단어({html.escape(', '.join(AGE_WORDS[:10]))} 등)가 있으면 빨간 '40~60 신호'로 표시했습니다. 실제 시청자 나이는 그 채널 주인만 스튜디오에서 볼 수 있어 추정입니다. TOP10 중 신호 있는 영상 {sum(1 for r in top if r.get('age'))}개.
 주제·후킹·댓글만 참고하고 내용은 베끼지 않습니다(짤컷 지침). 검색 키워드: {html.escape(', '.join(KEYWORDS))}.</p>
 </body></html>"""
 
