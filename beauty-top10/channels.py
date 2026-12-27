@@ -154,7 +154,8 @@ def main():
     n = int(sys.argv[sys.argv.index("--resolve") + 1]) if "--resolve" in sys.argv else 50
     ids = resolve(n)
     rows, covered = collect(today, ids)
-    json.dump({"covered": covered, "rows": rows[:60]}, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    keep = rows[:60] + [r for r in rows[60:] if r["age"]]  # 60위 밖이라도 40~60 신호 영상은 남겨 TOP5에 쓴다
+    json.dump({"covered": covered, "rows": keep}, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(jp, covered, len(rows))
 
 
