@@ -154,6 +154,12 @@ def extra_html(extra):
     return "".join(out)
 
 
+def link_tag(r):
+    u = r.get("url", "")
+    short = "youtu.be/" + r["id"] if r.get("id") else u
+    return f"<div class=sub><a style='color:#1a5fd0;font-weight:400' href=\"{html.escape(u)}\">{html.escape(short)}</a></div>"
+
+
 def age_tag(r):
     a = r.get("age") or []
     return f" · <b style='color:#e0245e'>40~60 신호: {html.escape(', '.join(a[:4]))}</b>" if a else ""
@@ -168,7 +174,7 @@ def render(today, rows, extra=None):
         e = html.escape
         kind = "쇼츠" if r["shorts"] else "롱폼"
         return f"""<tr><td class=rank>{i}</td>
-<td><a href="{e(r['url'])}">{e(r['title'])}</a><div class=sub>{e(r['channel'])} · {r['published']} · {kind} · 키워드: {e(', '.join(r['keywords']))}{age_tag(r)}</div></td>
+<td><a href="{e(r['url'])}">{e(r['title'])}</a><div class=sub>{e(r['channel'])} · {r['published']} · {kind} · 키워드: {e(', '.join(r['keywords']))}{age_tag(r)}</div>{link_tag(r)}</td>
 <td class=num><b>{r['score']}배</b></td><td class=num>{fmt(r['views'])}</td><td class=num>{fmt(r['subs'])}</td></tr>"""
 
     def table(title, rs):

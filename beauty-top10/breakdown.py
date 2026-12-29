@@ -82,7 +82,7 @@ def render(today, rows, fill):
         sale.append("설명란 링크: " + (", ".join(e(l[:60]) for l in r["links"]) or "없음"))
         sale.append("가격 언급: " + (", ".join(e(p) for p in r["prices"]) or "없음"))
         score = f"{r['score']}배" if r.get("score") else "-"
-        blocks.append(f"""<h2>{i+1}. <a href="{e(r['url'])}">{e(r['title'])}</a></h2>
+        blocks.append(f"""<h2>{i+1}. <a href="{e(r['url'])}">{e(r['title'])}</a></h2><div class=sub><a style="color:#1a5fd0" href="{e(r['url'])}">{e(r['url'])}</a></div>
 <table class=bd>
 <tr><th>기본</th><td>{e(r['channel'])} · 구독자 {fmt(r.get('subs',0))} · 조회수 {fmt(r['views'])} · {score} · {r['published']} · {'쇼츠' if r['shorts'] else '롱폼'}</td></tr>
 <tr><th>첫 3초</th><td>{cell('first3')}</td></tr>

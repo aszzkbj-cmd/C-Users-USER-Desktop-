@@ -11,7 +11,7 @@ analysis.json 형식: {"summary":"한 줄 요약", "patterns":["공통점",...],
 """
 import datetime as dt, html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from top10 import get, chunks, fmt, is_short, age_signal, age_tag
+from top10 import get, chunks, fmt, is_short, age_signal, age_tag, link_tag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS = 7
@@ -100,13 +100,13 @@ def page(today, rows, covered, analysis, n_ex=0):
     trs = "".join(
         f"<tr><td class=rank>{i+1}</td><td><a href=\"{e(r['url'])}\">{e(r['title'])}</a>"
         f"<div class=sub>{e(r['channel'])} (플레이보드 {r['rank']}위) · {r['published']} · "
-        f"{'쇼츠' if r['shorts'] else '롱폼'} · 댓글 {r['comments']:,}{age_tag(r)}</div></td>"
+        f"{'쇼츠' if r['shorts'] else '롱폼'} · 댓글 {r['comments']:,}{age_tag(r)}</div>{link_tag(r)}</td>"
         f"<td class=num><b>{fmt(r['views'])}</b></td><td class=num>{r['score']}배</td></tr>"
         for i, r in enumerate(rows[:10]))
     aged = [r for r in rows if r.get("age")][:5]
     age_trs = "".join(
         f"<tr><td class=rank>{i+1}</td><td><a href=\"{e(r['url'])}\">{e(r['title'])}</a>"
-        f"<div class=sub>{e(r['channel'])} · {'쇼츠' if r['shorts'] else '롱폼'}{age_tag(r)}</div></td>"
+        f"<div class=sub>{e(r['channel'])} · {'쇼츠' if r['shorts'] else '롱폼'}{age_tag(r)}</div>{link_tag(r)}</td>"
         f"<td class=num><b>{fmt(r['views'])}</b></td><td class=num>{r['score']}배</td></tr>"
         for i, r in enumerate(aged))
     age_tbl = (f"<h2>그중 40~60 신호 있는 영상 TOP5</h2><table><tbody>{age_trs}</tbody></table>"

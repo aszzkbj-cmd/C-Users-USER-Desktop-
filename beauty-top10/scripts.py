@@ -2,7 +2,7 @@
 """오늘의 추천 3개 → 쉬운피부 쇼츠 대본 + 할 일 (2026-12-09 정준님 요청)
 
   python3 scripts.py 날짜 --render out/날짜_scripts.json  -> out/날짜.html 끝에 붙임
-scripts.json: [{"title":"주제","source":"TOP10 몇 장 몇 위에서","titles":["제목1","제목2","제목3"],
+scripts.json: [{"title":"주제","source":"TOP10 몇 장 몇 위에서","source_url":"참고 영상 유튜브 링크(선택)","titles":["제목1","제목2","제목3"],
   "top_text":"상단 문구", "lines":[{"step":"P","sec":"0~3","line":"대사","screen":"화면·자막"} ...],
   "total_sec":28, "empathy":"공감 문장 출처(댓글 등)", "actions":["준비물·촬영·녹음·편집·업로드 할 일" ...]}]
 """
@@ -22,7 +22,7 @@ def page(today, items):
         acts = "".join(f"<li>☐ {e(a)}</li>" for a in it.get("actions", []))
         titles = " / ".join(e(t) for t in it.get("titles", []))
         out.append(f"""<div class=sc><h2>추천 {i+1}. {e(it['title'])}</h2>
-<p class=sub>가져온 곳: {e(it.get('source',''))} · 공감 문장 출처: {e(it.get('empathy',''))} · 읽는 시간 약 {it.get('total_sec','?')}초</p>
+<p class=sub>가져온 곳: {e(it.get('source',''))}{(' <a style="color:#1a5fd0" href="'+e(it['source_url'])+'">'+e(it['source_url'])+'</a>') if it.get('source_url') else ''} · 공감 문장 출처: {e(it.get('empathy',''))} · 읽는 시간 약 {it.get('total_sec','?')}초</p>
 <p><b>제목 후보</b> {titles}<br><b>상단 문구</b> {e(it.get('top_text',''))}</p>
 <table class=bd><thead><tr><th>단계</th><th>시간</th><th>대사</th><th>화면·자막</th></tr></thead><tbody>{rows}</tbody></table>
 <p><b>할 일</b></p><ul class=act>{acts}</ul></div>""")
